@@ -150,7 +150,6 @@ export default function Home() {
             <ul className="logos">
               {LOGOS.map(([f, name, h]) => <li key={f}><img src={`/logos/${f}.webp`} alt={name} style={{ '--h': `${h}px` } as React.CSSProperties} loading="lazy" /></li>)}
             </ul>
-            <p className="caption">These organizations are not partners and do not endorse Almunakh.</p>
           </div>
         </section>
 

@@ -175,7 +175,6 @@ section { position: relative; scroll-margin-top: 128px; } /* nav anchors land wi
 .logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px var(--s7); align-items: center; justify-items: center; margin-top: var(--s7); }
 .logos img { height: var(--h); width: auto; max-width: 100%; object-fit: contain; opacity: .78; transition: opacity .25s ease-out; }
 .logos img:hover { opacity: 1; }
-#sources .caption { text-align: center; margin-top: var(--s7); }
 .quote { display: grid; gap: var(--s5); justify-items: start; align-content: end; }
 #costs h2 { margin: var(--s4) 0 var(--s7); }
 .costs strong { font: 600 clamp(44px, 4.6vw, 68px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: var(--s4); }
