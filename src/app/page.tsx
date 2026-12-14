@@ -101,6 +101,7 @@ const COSTS = [
 ]
 
 const FAQ = [
+  ['What is Almunakh?', 'Almunakh is climate risk software for airlines, retailers, and tourism companies, based in New York City. It estimates what a weather event will cost your business in dollars, warns you before it arrives, and recommends what to do about it.'],
   ['How is this different from a weather forecast?', 'A forecast tells you where a storm is going. Almunakh tells you which of your locations are in its path, what that is likely to cost, and what you can do about it.'],
   ['What data do you use?', 'Satellite, weather, and historical loss data, matched to your own locations and operations.'],
   ['Which industries do you work with?', 'We started with airlines, where one weather event can turn into millions of dollars in delays. We have since expanded into retail and tourism. If the weather affects your business in some other way, write to us and we will tell you if we can help.'],

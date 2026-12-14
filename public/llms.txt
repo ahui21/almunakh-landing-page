@@ -1,0 +1,14 @@
+# Almunakh
+
+> Almunakh is climate risk software for airlines, retailers, and tourism companies, based in New York City. It estimates what a weather event will cost a business in dollars, warns the business before the weather arrives, and recommends what to do about it.
+
+Almunakh uses satellite, weather, and historical loss data, matched to a customer's own locations and operations. The dashboard shows estimated exposure in dollars by location and by day, early warnings, and recommended actions with the expected effect of each one.
+
+The company started with airlines and has since expanded into retail and tourism. Pricing is custom: contact@almunakh.com.
+
+The hurricane scenario on the website and in the demo is made up. The airline, the storm, and the dollar figures in it are not customer results.
+
+## Pages
+
+- [Almunakh home page](https://almunakh.com/): how the product works, industries, pricing, and common questions
+- [Interactive demo](https://demo.almunakh.com): a sample dashboard for a fictional airline, with no sign-up

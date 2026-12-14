@@ -26,12 +26,26 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Almunakh',
-  url: 'https://almunakh.com',
-  description,
-  email: 'contact@almunakh.com',
-  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': 'https://almunakh.com/#organization',
+      name: 'Almunakh', url: 'https://almunakh.com/', description,
+      logo: 'https://almunakh.com/logo-512.png', image: 'https://almunakh.com/og-image.jpg',
+      email: 'contact@almunakh.com',
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'contact@almunakh.com' },
+      address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+      knowsAbout: ['Climate risk', 'Weather risk', 'Airline operations', 'Retail supply chains', 'Tourism'],
+    },
+    { '@type': 'WebSite', '@id': 'https://almunakh.com/#website', name: 'Almunakh', url: 'https://almunakh.com/', inLanguage: 'en-US', publisher: { '@id': 'https://almunakh.com/#organization' } },
+    {
+      '@type': 'SoftwareApplication', '@id': 'https://almunakh.com/#software',
+      name: 'Almunakh', url: 'https://almunakh.com/', description,
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+      screenshot: 'https://almunakh.com/images/dashboard.webp',
+      audience: { '@type': 'BusinessAudience', audienceType: 'Airlines, retailers, and tourism companies' },
+      provider: { '@id': 'https://almunakh.com/#organization' },
+    },
+  ],
 }
 
 // Runs before first paint. `live` turns on the scroll-driven globe story; without it
