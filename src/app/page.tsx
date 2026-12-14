@@ -106,7 +106,7 @@ export default function Home() {
 
       <main id="main">
         <section id="hero">
-          <img className="still still-hero" src="/globe/still-hero.webp" alt="" width="1600" height="1000" />
+          <img className="still still-hero" src="/globe/still-hero.webp" alt="" width="1600" height="1000" loading="lazy" />
           <div className="wrap">
             <div className="hero-copy">
               <p className="label">Climate risk for weather-exposed businesses</p>
