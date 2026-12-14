@@ -18,6 +18,7 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
   --r-md: 10px; --r-lg: 16px; --pill: 999px;
   --gutter: clamp(20px, 4vw, 64px);
+  --edge: max(var(--gutter), calc((100vw - 1480px) / 2 + var(--gutter))); /* page edge, aligned with .wrap on wide screens */
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -60,7 +61,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
 .btn-sm { padding: 9px 16px; font-size: 14px; }
 
 /* ---- nav ---- */
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--gutter); }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--edge); }
 nav::before { content: ""; position: absolute; inset: 0 0 -24px; background: linear-gradient(to bottom, rgba(4, 7, 13, .92), rgba(4, 7, 13, 0)); pointer-events: none; z-index: -1; }
 .lockup { display: inline-flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); letter-spacing: -.02em; justify-self: start; }
 .lockup svg { width: 26px; height: 26px; }
@@ -82,7 +83,7 @@ section { position: relative; scroll-margin-top: 80px; }
 .hero-copy h1 { margin-top: var(--s4); max-width: 11ch; }
 .actions-row { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s6); }
 .note { font-size: 14px; line-height: 22px; color: var(--muted); max-width: 54ch; padding-top: var(--s5); border-top: 1px solid var(--line); }
-.scrollcue { position: absolute; left: var(--gutter); bottom: 28px; display: flex; align-items: center; gap: 12px; color: var(--muted); font: 500 11px/16px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.scrollcue { position: absolute; left: var(--edge); bottom: 28px; display: flex; align-items: center; gap: 12px; color: var(--muted); font: 500 11px/16px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
 .scrollcue span { width: 36px; height: 1px; background: var(--line-2); position: relative; overflow: hidden; }
 .scrollcue span::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: translateX(-100%); animation: cue 2.4s var(--ease) infinite; }
 @keyframes cue { 60%, 100% { transform: translateX(100%); } }
@@ -128,7 +129,7 @@ section { position: relative; scroll-margin-top: 80px; }
 .tag.fig s { display: block; font-size: 12px; color: var(--muted); }
 
 /* dashboard cards that accompany beats 3 and 4 */
-.cards { position: absolute; right: var(--gutter); bottom: clamp(28px, 7vh, 72px); width: min(380px, 30vw); display: grid; pointer-events: none; }
+.cards { position: absolute; right: var(--edge); bottom: clamp(28px, 7vh, 72px); width: min(380px, 30vw); display: grid; pointer-events: none; }
 .card { grid-area: 1 / 1; align-self: end; padding: 18px 20px; border-radius: var(--r-lg); background: rgba(9, 15, 27, .88); border: 1px solid var(--line-2); backdrop-filter: blur(10px); opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .card.on { opacity: 1; transform: none; transition-delay: .45s; }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
@@ -201,6 +202,7 @@ html:not(.live) #gl, html:not(.live) .tags, html:not(.live) .scrollcue { display
 html:not(.live) .still { display: block; }
 html:not(.live) .still-hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 html:not(.live) #story { height: auto; }
+html:not(.live) #platform { margin-top: 0; padding-top: 128px; background: var(--bg); }
 html:not(.live) .stick { position: static; height: auto; overflow: visible; padding: 96px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 html:not(.live) .stick::before { display: none; }
 html:not(.live) .stick > .wrap { grid-row: 1 / span 2; }
@@ -247,6 +249,7 @@ html:not(.live) .card { grid-area: auto; align-self: start; opacity: 1; transfor
 }
 @media (max-width: 760px) {
   nav { grid-template-columns: 1fr auto; padding: 14px var(--gutter); }
+  .tags { display: none; } /* the step list directly below says the same thing */
   .navlinks, .scrollcue { display: none; }
   .hero-copy > * + * { margin-top: var(--s4); }
   .hero-copy .lead { font-size: 16px; line-height: 25px; }
@@ -276,8 +279,7 @@ html:not(.live) .card { grid-area: auto; align-self: start; opacity: 1; transfor
   .sources ul { grid-template-columns: repeat(2, 1fr); }
   .cta-panel { padding: 32px 24px; }
   footer { padding-top: 64px; }
-  .foot-grid { grid-template-columns: 1fr 1fr; gap: var(--s6); }
-  .foot-grid .foot-col:first-child { grid-column: 1 / -1; }
+  .foot-grid { grid-template-columns: 1fr; gap: var(--s6); }
   .foot-col > a:not(.lockup) { padding: 6px 0; overflow-wrap: anywhere; }
   .wordmark { margin-top: var(--s7); }
   html:not(.live) .cards { grid-template-columns: 1fr; }

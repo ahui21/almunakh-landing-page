@@ -32,7 +32,7 @@ const PORTRAIT: KF[] = [
   { lat: 16, lon: -60, d: 4.6, fx: .18, fy: -.2 },
   { lat: 19, lon: -66, d: 4.4, fx: 0, fy: -.23 },
   { lat: 27, lon: -84, d: 4.3, fx: 0, fy: -.23 },
-  { lat: 10, lon: -78, d: 3.6, fx: 0, fy: -.25 },
+  { lat: -12, lon: -85, d: 4.0, fx: 0, fy: .11 },
   { lat: 30, lon: -90, d: 4.1, fx: 0, fy: -.24 },
 ]
 
