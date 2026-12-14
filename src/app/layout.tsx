@@ -1,150 +1,64 @@
-import { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
-import { Navigation } from "@/components/Navigation"
-import "./globals.css"
-import { Toaster } from 'sonner'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google'
 import Script from 'next/script'
-import { ClientLayout } from "@/components/ClientLayout"
-import { GA_ID } from '@/lib/constants'
-import { PerformanceMonitor } from '@/components/PerformanceMonitor'
-import { WebVitalsReporter } from '@/components/WebVitalsReporter'
-import { generateSchema } from '@/lib/schema'
+import './globals.css'
 
-const inter = Inter({ subsets: ["latin"] })
+const text = Inter({ subsets: ['latin'], variable: '--font-text' })
+const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
+
+const GA_ID = 'G-T7YGE17L4W'
+const title = 'Almunakh: climate risk assessments for weather-exposed businesses'
+const description =
+  'Almunakh turns satellite, weather, and historical loss data into risk assessments for businesses whose operations are exposed to the weather. An executive dashboard shows how exposure changes day to day, flags early warnings, and recommends ways to adapt.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://almunakh.com'),
-  title: "Almunakh – AI-Driven Climate Impact Management",
-  description: "Transform climate uncertainty into business resilience with Almunakh's real-time risk assessment and adaptive strategies. Get actionable climate insights for your business.",
-  keywords: ["climate risk management", "business resilience", "climate analytics", "weather risk", "climate data", "sustainability", "risk assessment"],
-  openGraph: {
-    title: "Almunakh – AI-Driven Climate Impact Management",
-    description: "Transform climate uncertainty into business resilience with real-time climate risk analytics",
-    url: "https://almunakh.com",
-    siteName: "Almunakh",
-    images: [
-      {
-        url: "https://almunakh.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Almunakh Platform Preview",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Almunakh – AI-Driven Climate Impact Management",
-    description: "Transform climate uncertainty into business resilience with real-time climate risk analytics",
-    images: ["https://almunakh.com/twitter-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: "your-google-verification-code",
-  }
-} satisfies Metadata
-
-export function generateViewport(): Viewport {
-  return {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  }
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title, description, url: 'https://almunakh.com', siteName: 'Almunakh', locale: 'en_US', type: 'website',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Almunakh: see what the weather will cost, before it arrives.' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.jpg'] },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const schema = generateSchema('WebSite', {
-    description: "Climate Risk Management Platform"
-  })
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#04070d' }
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Almunakh',
+  url: 'https://almunakh.com',
+  description,
+  email: 'contact@almunakh.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+}
+
+// Runs before first paint. `live` turns on the scroll-driven globe story; without it
+// (no JavaScript, reduced motion, no WebGL) the page renders the static composition.
+const liveFlag = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.WebGL2RenderingContext)document.documentElement.classList.add('live')}catch(e){}`
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${text.variable} ${display.variable} ${mono.variable}`}>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        
-        {/* PWA Tags */}
-        <meta name="application-name" content="Almunakh" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Almunakh" />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#000000" />
-
-        {/* Schema.org markup */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-          async
-          defer
-        />
-        <Script 
-          id="google-analytics" 
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}', {
-                send_page_view: true
-              });
-            `
-          }}
-        />
-
-        {/* Preload case study images */}
-        <link
-          rel="preload"
-          href="/images/case-studies/airplane.jpg"
-          as="image"
-          type="image/jpeg"
-        />
-        <link
-          rel="preload"
-          href="/images/case-studies/grocery.jpg"
-          as="image"
-          type="image/jpeg"
-        />
-        <link
-          rel="preload"
-          href="/images/case-studies/skiresort.jpg"
-          as="image"
-          type="image/jpeg"
-        />
+        <script dangerouslySetInnerHTML={{ __html: liveFlag }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className={inter.className}>
-        <Navigation />
-        <ClientLayout>
-          {children}
-        </ClientLayout>
-        <Toaster />
-        <PerformanceMonitor />
-        <WebVitalsReporter />
+      <body>
+        {children}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="ga" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GA_ID}');
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[data-cta]');
+            if (a) gtag('event', 'book_demo_click', { location: a.getAttribute('data-cta') });
+          });
+        `}</Script>
       </body>
     </html>
   )
-} 
+}
