@@ -12,8 +12,8 @@ const Mark = () => (
 
 const PLATFORM = [
   {
-    title: 'Exposure, day by day',
-    body: 'Risk assessments are built from satellite, weather, and historical loss data for your own locations and operations. The dashboard shows how your exposure changes from one day to the next.',
+    title: 'What you stand to lose',
+    body: 'Your exposure in dollars, by location and by day, so you know where to look first.',
     art: (
       <svg viewBox="0 0 280 120" role="img" aria-label="Bar chart of daily exposure across a week, rising towards the weekend.">
         {[28, 34, 30, 46, 72, 88, 60].map((h, i) => (
@@ -26,8 +26,8 @@ const PLATFORM = [
     ),
   },
   {
-    title: 'Early warnings',
-    body: 'We monitor weather patterns for you and alert you before an event reaches your operations, which leaves time to plan a response rather than absorb the cost.',
+    title: 'Warnings while you can still act',
+    body: 'We watch the forecast for your locations and alert you before the weather gets there, while you can still move people, stock, or aircraft.',
     art: (
       <svg viewBox="0 0 280 120" role="img" aria-label="Timeline with an alert several days ahead of a weather event.">
         <line x1="20" y1="62" x2="260" y2="62" stroke="var(--line-2)" strokeWidth="2" />
@@ -41,8 +41,8 @@ const PLATFORM = [
     ),
   },
   {
-    title: 'Ways to adapt',
-    body: 'Each risk comes with recommended actions and their expected effect. The same analysis also points to opportunities (ex: demand moving to new routes, regions, or seasons), not just losses.',
+    title: 'What to do, and what it saves',
+    body: 'Each recommendation shows how much it should cut the estimate, so you can compare that with the cost of acting.',
     art: (
       <svg viewBox="0 0 280 120" role="img" aria-label="Two bars comparing exposure before and after a recommended action; the second is less than half the first.">
         <rect x="20" y="26" width="220" height="22" rx="3" fill="var(--red)" fillOpacity=".75" />
@@ -57,37 +57,55 @@ const PLATFORM = [
 const STORIES = [
   {
     img: 'airplane', alt: 'A passenger aircraft seen from below against a blue sky.',
-    industry: 'Airlines', company: 'Fortune 500 airline', title: 'Operational resilience',
-    body: 'Real-time climate action plans identify how weather will change flight operations and adjust for those impacts.',
+    industry: 'Airlines', company: 'Fortune 500 airline', title: 'Keeping flights moving in bad weather',
+    body: 'Action plans show how the weather will change flight operations, so the airline can adjust its schedule early.',
     points: [
-      ['risk', 'More aircraft swaps and cancellations, with rebooking impacts mitigated through dynamic load management.'],
-      ['risk', 'More frequent unsafe conditions for employees, managed through workforce scheduling and investment in new technologies.'],
-      ['opp', 'Customer demand shifting towards routes in more temperate climates, which becomes new revenue when planned for early.'],
+      ['risk', 'More aircraft swaps and cancellations. Managing passenger loads ahead of time makes rebooking easier.'],
+      ['risk', 'More days when it is unsafe for employees to work. Better shift planning and new technology help.'],
+      ['opp', 'Travelers are shifting to milder climates, which is new revenue for airlines that plan for it early.'],
     ],
   },
   {
     img: 'grocery', alt: 'Shelves of fresh fruit in a grocery store.',
-    industry: 'Retail', company: 'Fortune 100 retailer', title: 'Supply chain optimization',
-    body: 'Predictive climate analytics calculate the impact of short-term and long-term climate shifts and identify better alternatives ahead of time.',
+    industry: 'Retail', company: 'Fortune 100 retailer', title: 'Protecting supply and keeping stores open',
+    body: 'Forecasts show how short-term and long-term climate shifts will affect the supply chain, while there is still time to find alternatives.',
     points: [
-      ['risk', 'Greater climate exposure for specific key commodities, mitigated through early identification and management.'],
-      ['risk', 'A higher likelihood of blackouts and power outages during extreme weather, managed through more resilient energy storage.'],
-      ['opp', 'Customers relocating to more climate-resilient regions, which becomes new revenue for well-planned future store locations.'],
+      ['risk', 'Some key products are more exposed to the climate than others. Spotting them early leaves time to plan.'],
+      ['risk', 'Extreme weather makes blackouts more likely. Better energy storage helps stores ride them out.'],
+      ['opp', 'Customers are moving to places with less climate risk, which helps decide where to open new stores.'],
     ],
   },
   {
     img: 'skiresort', alt: 'Skiers on a chairlift above snow-covered mountains.',
-    industry: 'Tourism', company: 'Major mountain resort company', title: 'Financial scenario modeling',
-    body: 'Automated climate risk assessments translate climate data into financial terms, so executives can forecast with more accuracy and confidence.',
+    industry: 'Tourism', company: 'Major mountain resort company', title: 'Planning for shorter winters',
+    body: 'Climate risk is put into financial terms, so executives can forecast revenue with more confidence.',
     points: [
-      ['risk', 'Shorter ski seasons reduce revenue, mitigated through shifts in marketing strategy when the impact is identified early.'],
-      ['opp', 'Longer summers open new uses such as mountain biking and hiking, which can be monetized through new activities and services.'],
-      ['opp', 'Businesses with climate knowledge can act before their competitors and grow market share while the whole industry faces the same challenges.'],
+      ['risk', 'Shorter ski seasons cut revenue. Seeing it early gives marketing time to adjust.'],
+      ['opp', 'Longer summers make room for mountain biking and hiking, which bring in new revenue.'],
+      ['opp', 'Every resort faces the same problem, and the ones that plan first can gain market share.'],
     ],
   },
 ]
 
-const SOURCES = ['Deloitte', 'Stanford University', 'Google', 'Accenture', 'New York City', 'FEMA', 'New York Times', 'EPA', 'World Bank', 'United Nations', 'European Union', 'UC Berkeley']
+// [file, name, display height in px]: heights are set by eye so the marks carry similar weight
+const LOGOS: [string, string, number][] = [
+  ['deloitte', 'Deloitte', 26], ['stanford', 'Stanford University', 46], ['google', 'Google', 38], ['accenture', 'Accenture', 34],
+  ['nyc', 'New York City, Office of the Mayor', 50], ['fema', 'FEMA', 46], ['nyt', 'The New York Times', 25], ['epa', 'EPA', 44],
+  ['worldbank', 'The World Bank', 34], ['un', 'United Nations', 48], ['eu', 'European Union', 42], ['ucberkeley', 'UC Berkeley', 42],
+]
+
+const COSTS = [
+  { who: 'Airlines', figure: '74%', text: 'of major flight delays in U.S. airspace (over 15 minutes) were caused by weather between June 2017 and May 2023.', source: 'FAA', href: 'https://www.faa.gov/nextgen/programs/weather/faq' },
+  { who: 'All U.S. industries', figure: '$182.7B', text: 'in damage came from the 27 U.S. weather and climate disasters in 2024 that cost at least $1 billion each.', source: 'NOAA', href: 'https://www.ncei.noaa.gov/access/billions/' },
+  { who: 'Ski resorts', figure: '$252M', text: 'is what climate change cost the U.S. ski industry in an average year from 2000 to 2019.', source: 'University of Waterloo', href: 'https://uwaterloo.ca/news/media/us-ski-industry-suffers-5b-hit-climate-change' },
+]
+
+const FAQ = [
+  ['How is this different from a weather forecast?', 'A forecast tells you where a storm is going. Almunakh tells you which of your locations are in its path, what that is likely to cost, and what you can do about it.'],
+  ['What data do you use?', 'Satellite, weather, and historical loss data, matched to your own locations and operations.'],
+  ['Which industries do you work with?', 'We started with airlines, where one weather event can turn into millions of dollars in delays. We have since expanded into retail and tourism. If the weather affects your business in some other way, write to us and we will tell you if we can help.'],
+  ['Does the demo use real data?', 'No. The airline, the storm, and the figures are all made up, so you can try it without signing up or sharing anything. To talk about your own operations, book a call from the demo.'],
+]
 
 export default function Home() {
   return (
@@ -99,7 +117,7 @@ export default function Home() {
           <a href="#story">How it works</a>
           <a href="#platform">Platform</a>
           <a href="#stories">Success stories</a>
-          <a href="#sources">Sources</a>
+          <a href="#faq">FAQ</a>
         </div>
         <a className="btn btn-primary btn-sm navcta" href={DEMO} data-cta="nav">Book a demo</a>
       </nav>
@@ -109,14 +127,14 @@ export default function Home() {
           <img className="still still-hero" src="/globe/still-hero.webp" alt="" width="1600" height="1000" loading="lazy" />
           <div className="wrap">
             <div className="hero-copy">
-              <p className="label">Climate risk for weather-exposed businesses</p>
-              <h1>See what the weather will cost, before it arrives.</h1>
-              <p className="lead">Almunakh turns satellite, weather, and historical loss data into risk assessments for businesses whose operations are exposed to the weather. An executive dashboard shows how your exposure changes day to day, flags early warnings, and recommends ways to adapt.</p>
+              <p className="label">Climate risk software for airlines, retail, and tourism</p>
+              <h1>Know what the weather will cost you before it hits.</h1>
+              <p className="lead">Almunakh uses satellite, weather, and historical loss data to estimate what a weather event will cost your business in dollars. Then it recommends what to do while you still have time to act.</p>
               <div className="actions-row">
                 <a className="btn btn-primary" href={DEMO} data-cta="hero">Book a demo</a>
                 <a className="btn btn-ghost" href="#story">See how it works</a>
               </div>
-              <p className="note">We started with airlines, where a single weather event can cascade into millions of dollars in delays, and have since expanded into retail and tourism.</p>
+              <p className="note">The demo opens in your browser with sample data. You don’t need to sign up.</p>
             </div>
           </div>
           <div className="scrollcue" aria-hidden="true"><span />Scroll</div>
@@ -124,15 +142,44 @@ export default function Home() {
 
         <Story />
 
+        <section id="sources">
+          <div className="wrap r">
+            <h2 className="label">Backed by research and data from</h2>
+            <ul className="logos">
+              {LOGOS.map(([f, name, h]) => <li key={f}><img src={`/logos/${f}.webp`} alt={name} style={{ '--h': `${h}px` } as React.CSSProperties} loading="lazy" /></li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section id="costs">
+          <div className="wrap">
+            <p className="label r">Why it matters</p>
+            <h2 className="r">What the weather already costs</h2>
+            <ul className="trio costs">
+              {COSTS.map(c => (
+                <li key={c.who} className="r">
+                  <span className="label">{c.who}</span>
+                  <strong>{c.figure}</strong>
+                  <p>{c.text}</p>
+                  <a className="caption mail" href={c.href}>Source: {c.source}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section id="platform">
           <div className="wrap">
             <div className="sec-head">
               <div>
                 <p className="label r">The platform</p>
-                <h2 className="r">Predictive models, paired with a dashboard built for executives.</h2>
+                <h2 className="r">What you see when you log in</h2>
               </div>
-              <p className="sec-note r">The product does three things. Each one is written for the people who make the decision, not for climate scientists.</p>
+              <p className="sec-note r">This is our demo, filled with sample data for a made-up airline two days before a hurricane.</p>
             </div>
+            <a className="shot r" href={DEMO} data-cta="screenshot" aria-label="Open the demo dashboard">
+              <img src="/images/dashboard.webp" alt="The Almunakh dashboard with sample data: $6.8M in estimated exposure, a globe showing a hurricane near the airline’s primary hub, active warnings, and three recommended actions." width="2000" height="1250" loading="lazy" />
+            </a>
             <ol className="trio">
               {PLATFORM.map((p, i) => (
                 <li key={p.title} className="r">
@@ -151,9 +198,8 @@ export default function Home() {
             <div className="sec-head">
               <div>
                 <p className="label r">Success stories</p>
-                <h2 className="r">From airlines to retail and tourism.</h2>
+                <h2 className="r">How it works in your industry</h2>
               </div>
-              <p className="sec-note r">The work is the same in each industry: identify the new risks early, plan for them, and find the opportunities that come with the shift.</p>
             </div>
             <div className="trio stories">
               {STORIES.map(s => (
@@ -168,7 +214,7 @@ export default function Home() {
                     <p>{s.body}</p>
                     <ul>
                       {s.points.map(([k, t]) => (
-                        <li key={t}><span className={'pill ' + (k === 'risk' ? 'risk' : 'go')}>{k === 'risk' ? 'New risk' : 'New opportunity'}</span>{t}</li>
+                        <li key={t}><span className={'pill ' + (k === 'risk' ? 'risk' : 'go')}>{k === 'risk' ? 'Risk' : 'Opportunity'}</span>{t}</li>
                       ))}
                     </ul>
                   </div>
@@ -178,11 +224,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sources">
-          <div className="wrap">
-            <div className="sources r">
-              <h2 className="label">Backed by research and data from</h2>
-              <ul>{SOURCES.map(s => <li key={s}>{s}</li>)}</ul>
+        <section id="faq">
+          <div className="wrap faq">
+            <div>
+              <p className="label r">FAQ</p>
+              <h2 className="r">Common questions</h2>
+            </div>
+            <div className="r">
+              {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
             </div>
           </div>
         </section>
@@ -192,8 +241,8 @@ export default function Home() {
             <div className="cta-panel r">
               <div>
                 <p className="label">Book a demo</p>
-                <h2>See the dashboard for yourself.</h2>
-                <p className="lead">The demo opens the executive dashboard: how exposure changes day to day, where the early warnings appear, and what the recommended actions look like.</p>
+                <h2>See what one storm would cost</h2>
+                <p className="lead">Move through six days of a hurricane and watch the total change as you apply each action. When you’re ready to talk about your own locations, you can book a call from the demo.</p>
               </div>
               <div className="cta-side">
                 <a className="btn btn-primary" href={DEMO} data-cta="footer">Book a demo</a>
@@ -209,13 +258,14 @@ export default function Home() {
           <div className="foot-grid">
             <div className="foot-col">
               <a className="lockup" href="#hero"><Mark />Almunakh</a>
-              <p className="foot-blurb">Almunakh turns satellite, weather, and historical loss data into risk assessments for businesses whose operations are exposed to the weather.</p>
+              <p className="foot-blurb">Climate risk software for airlines, retail, and tourism.</p>
             </div>
             <div className="foot-col">
               <h2 className="label">Product</h2>
               <a href="#story">How it works</a>
               <a href="#platform">Platform</a>
               <a href="#stories">Success stories</a>
+              <a href="#faq">FAQ</a>
               <a href={DEMO} data-cta="footer-link">Book a demo</a>
             </div>
             <div className="foot-col">
@@ -224,7 +274,7 @@ export default function Home() {
               <span>New York City, NY</span>
             </div>
           </div>
-          <p className="wordmark" aria-hidden="true">Almunakh</p>
+          <div className="wordmark" aria-hidden="true"><span>Almunakh</span></div>
           <div className="foot-bottom caption"><span>&copy; {new Date().getFullYear()} Almunakh</span><span>New York City</span></div>
         </div>
       </footer>

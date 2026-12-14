@@ -11,25 +11,25 @@ const STEPS = [
   {
     name: 'Weather forms',
     title: 'A hurricane forms over the Atlantic.',
-    body: 'Satellite and weather data show the storm and its forecast cone while landfall is still days away. The dashboard flags it as an early warning as soon as the cone reaches your operations.',
+    body: 'Almunakh picks up the storm and its forecast cone while landfall is still days away, and warns you as soon as the cone reaches your operations.',
     figure: `${FIG.days} days`, label: 'before forecast landfall',
   },
   {
     name: 'Routes at risk',
-    title: 'The forecast crosses the airline’s network.',
-    body: 'The same forecast is laid over the routes and hubs the airline actually flies. Here the primary hub sits inside the cone, which puts every route through it at risk.',
+    title: 'It is headed for the airline’s main hub.',
+    body: 'We lay the forecast over the routes the airline flies. The hub sits inside the cone, so every route through it is at risk.',
     figure: `${FIG.routesAtRisk} of ${FIG.routes}`, label: 'routes run through the forecast cone',
   },
   {
     name: 'Dollar exposure',
-    title: 'The disruption becomes a dollar figure.',
-    body: 'Predictive models use historical loss data to estimate what the cancellations, delays, and rebooking would cost if nothing changes. The estimate moves each day as the forecast does.',
+    title: `Doing nothing would cost ${usd(FIG.exposure)}.`,
+    body: 'Our models use losses from past storms to estimate the cost of cancellations, delays, and rebooking. The estimate changes each day as the forecast does.',
     figure: usd(FIG.exposure), label: 'estimated exposure over 3 days',
   },
   {
     name: 'Recommended action',
-    title: 'The dashboard recommends what to do about it.',
-    body: `Each recommendation comes with its expected effect, so it can be weighed against the cost of acting. Here, moving ${FIG.aircraft} aircraft to a second hub and rerouting connections ahead of landfall cuts the estimate by more than half.`,
+    title: `Acting early cuts that to ${usd(FIG.mitigated)}.`,
+    body: `The plan is to move ${FIG.aircraft} aircraft to a second hub, cancel ${FIG.precancel} flights ahead of time, and rebook connecting passengers. You see what each step should save before you commit.`,
     figure: `${usd(FIG.exposure)} → ${usd(FIG.mitigated)}`, label: 'estimated exposure if the plan is followed',
   },
 ]
@@ -113,7 +113,7 @@ export function Story() {
                   </li>
                 ))}
               </ol>
-              <p className="caption disclaimer">The airline, the storm, and every figure in this scenario are invented to show how the dashboard reads. They are not customer results.</p>
+              <p className="caption disclaimer">We made up this airline, this storm, and these figures to show how the product works. They are not customer results.</p>
             </div>
           </div>
 

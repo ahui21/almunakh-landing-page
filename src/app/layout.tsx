@@ -8,9 +8,9 @@ const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display'
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 const GA_ID = 'G-T7YGE17L4W'
-const title = 'Almunakh: climate risk assessments for weather-exposed businesses'
+const title = 'Almunakh: climate risk software for airlines, retail, and tourism'
 const description =
-  'Almunakh turns satellite, weather, and historical loss data into risk assessments for businesses whose operations are exposed to the weather. An executive dashboard shows how exposure changes day to day, flags early warnings, and recommends ways to adapt.'
+  'Almunakh estimates what a weather event will cost your business in dollars, warns you before it arrives, and recommends what to do about it.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://almunakh.com'),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/' },
   openGraph: { title, description, url: 'https://almunakh.com', siteName: 'Almunakh', locale: 'en_US', type: 'website',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Almunakh: see what the weather will cost, before it arrives.' }] },
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Almunakh: know what the weather will cost you before it hits.' }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.jpg'] },
 }
 
