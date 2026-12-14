@@ -72,12 +72,14 @@ nav::before { content: ""; position: absolute; inset: 0 0 -24px; background: lin
 
 /* ---- layout ---- */
 main { position: relative; z-index: 1; }
-section { position: relative; scroll-margin-top: 80px; }
+section { position: relative; scroll-margin-top: 128px; } /* nav anchors land with clear space under the fixed nav */
+#hero, #story { scroll-margin-top: 0; }
+#platform { scroll-margin-top: -112px; } /* its top 240px is the fade over the globe */
 .wrap { padding: 0 var(--gutter); max-width: 1480px; margin: 0 auto; width: 100%; }
 
 /* hero */
 #hero { min-height: 100svh; display: grid; align-items: center; padding: 110px 0 96px; }
-#hero::before, .stick::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 7, 13, .88) 0, rgba(4, 7, 13, .62) 34%, rgba(4, 7, 13, 0) 60%); pointer-events: none; }
+#hero::before, .stick::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 7, 13, .94) 0, rgba(4, 7, 13, .86) 36%, rgba(4, 7, 13, 0) 62%); pointer-events: none; }
 .hero-copy { position: relative; max-width: 660px; }
 .hero-copy > * + * { margin-top: var(--s5); }
 .hero-copy h1 { margin-top: var(--s4); max-width: 11ch; }
@@ -95,6 +97,7 @@ section { position: relative; scroll-margin-top: 80px; }
 .story-copy { position: relative; max-width: 520px; }
 .story-head { display: flex; align-items: center; gap: var(--s3); }
 .story-head h2 { font: 500 12px/16px var(--mono); letter-spacing: .14em; }
+.story-head .pill { background: var(--bg); color: var(--ink); } /* solid: it must stay readable over anything the globe draws */
 .steps { display: flex; flex-direction: column; gap: var(--s2); margin-top: var(--s5); }
 .step-head { display: grid; grid-template-columns: 48px 1fr; column-gap: var(--s5); align-items: center; width: 100%; }
 .num { display: inline-grid; place-items: center; width: 48px; height: 34px; border-radius: var(--r-md); border: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--muted); transition: all .5s var(--ease); }
@@ -238,8 +241,11 @@ html:not(.live) .card { grid-area: auto; align-self: start; opacity: 1; transfor
 /* portrait stack: phones, and tablets held upright, put the globe above the step list (scene.ts mirrors this query) */
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   #hero { align-items: end; padding-bottom: 72px; }
-  #hero::before, .stick::before { background: linear-gradient(to top, rgba(4, 7, 13, .94) 0, rgba(4, 7, 13, .8) 42%, rgba(4, 7, 13, 0) 66%); }
+  #hero::before, .stick::before { background: linear-gradient(to top, rgba(4, 7, 13, .97) 0, rgba(4, 7, 13, .9) 56%, rgba(4, 7, 13, 0) 76%); }
   .stick { align-items: end; padding-bottom: 20px; }
+  /* the copy carries its own backing, so text contrast does not depend on viewport height or on what the globe draws */
+  .hero-copy::before, .story-copy::before { content: ""; position: absolute; z-index: -1; inset: -56px calc(-1 * var(--gutter)) -96px; background: linear-gradient(to top, rgba(4, 7, 13, .97) 0, rgba(4, 7, 13, .93) calc(100% - 56px), rgba(4, 7, 13, 0)); }
+  #hero { isolation: isolate; }
   .story-copy { max-width: 560px; }
   .cards { display: none; }
   .tag span { max-width: 20ch; font-size: 12px; line-height: 16px; padding: 6px 10px; }

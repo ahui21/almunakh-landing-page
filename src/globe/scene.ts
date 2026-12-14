@@ -22,14 +22,14 @@ const SKY = '#7cc0ff', AMBER = '#fdca40', RED = '#ff5a52', GREEN = '#3ddc84'
 type KF = { lat: number; lon: number; d: number; fx: number; fy: number }
 const DESKTOP: KF[] = [
   { lat: 16, lon: -60, d: 3.25, fx: .33, fy: .08 },
-  { lat: 20, lon: -62, d: 2.5, fx: .26, fy: 0 },
+  { lat: 20, lon: -62, d: 2.5, fx: .29, fy: 0 },
   { lat: 27, lon: -81, d: 2.6, fx: .22, fy: .02 },
   { lat: -12, lon: -85, d: 2.6, fx: .2, fy: .5 }, // low over the equator: the columns stand up against the horizon
   { lat: 30, lon: -87, d: 2.4, fx: .2, fy: -.04 },
 ]
 // Portrait: the globe sits above the step list.
 const PORTRAIT: KF[] = [
-  { lat: 16, lon: -60, d: 4.6, fx: .18, fy: -.2 },
+  { lat: 16, lon: -66, d: 4.6, fx: .1, fy: -.3 },
   { lat: 19, lon: -66, d: 4.4, fx: 0, fy: -.23 },
   { lat: 27, lon: -84, d: 4.3, fx: 0, fy: -.23 },
   { lat: -12, lon: -85, d: 4.0, fx: 0, fy: .11 },
