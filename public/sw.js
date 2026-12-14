@@ -1,22 +1,7 @@
-const CACHE_NAME = 'almunakh-cache-v1';
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll([
-        '/',
-        '/images/optimized/',
-        '/fonts/',
-        '/manifest.json'
-      ]);
-    })
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    })
-  );
-}); 
+// The site no longer uses a service worker. No version of the site in git ever registered one,
+// but if a browser somehow has the old cache-first worker, this replacement removes it and its
+// caches so returning visitors always get the current site.
+self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).then(() => self.registration.unregister())
+))
