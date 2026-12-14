@@ -150,7 +150,7 @@ section { position: relative; scroll-margin-top: 128px; } /* nav anchors land wi
 
 /* sections below the globe */
 #sources { background: linear-gradient(to bottom, rgba(4, 7, 13, 0) 0, var(--bg) 180px); padding: 240px 0 112px; margin-top: -140px; }
-#costs, #platform, #stories, #faq, #cta { background: var(--bg); padding: 0 0 128px; }
+#costs, #platform, #stories, #pricing, #faq, #cta { background: var(--bg); padding: 0 0 128px; }
 .sec-head { display: grid; grid-template-columns: minmax(0, 700px) 1fr; gap: var(--s7); align-items: end; margin-bottom: var(--s7); }
 .sec-head h2 { margin-top: var(--s4); }
 .sec-note { color: var(--muted); font-size: 15px; line-height: 24px; max-width: 40ch; justify-self: end; }
@@ -175,6 +175,8 @@ section { position: relative; scroll-margin-top: 128px; } /* nav anchors land wi
 .logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px var(--s7); align-items: center; justify-items: center; margin-top: var(--s7); }
 .logos img { height: var(--h); width: auto; max-width: 100%; object-fit: contain; opacity: .78; transition: opacity .25s ease-out; }
 .logos img:hover { opacity: 1; }
+#sources .caption { text-align: center; margin-top: var(--s7); }
+.quote { display: grid; gap: var(--s5); justify-items: start; align-content: end; }
 #costs h2 { margin: var(--s4) 0 var(--s7); }
 .costs strong { font: 600 clamp(44px, 4.6vw, 68px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: var(--s4); }
 .costs .mail { justify-self: start; margin-top: var(--s2); }
@@ -290,7 +292,7 @@ html:not(.live) .card { grid-area: auto; align-self: start; opacity: 1; transfor
   .metric strong { font-size: 21px; }
   .disclaimer { font-size: 11.5px; line-height: 16px; padding: 8px 10px; margin-top: var(--s2); }
   #sources { padding: 200px 0 88px; }
-  #costs, #platform, #stories, #faq, #cta { padding-bottom: 88px; }
+  #costs, #platform, #stories, #pricing, #faq, #cta { padding-bottom: 88px; }
   .sec-head { margin-bottom: var(--s6); gap: var(--s4); }
   .trio > li { grid-template-columns: 1fr; }
   .trio > li .art { grid-row: auto; margin-bottom: var(--s2); }

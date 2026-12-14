@@ -117,6 +117,7 @@ export default function Home() {
           <a href="#story">How it works</a>
           <a href="#platform">Platform</a>
           <a href="#stories">Success stories</a>
+          <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </div>
         <a className="btn btn-primary btn-sm navcta" href={DEMO} data-cta="nav">Book a demo</a>
@@ -144,10 +145,11 @@ export default function Home() {
 
         <section id="sources">
           <div className="wrap r">
-            <h2 className="label">Backed by research and data from</h2>
+            <h2 className="label">Our work is based on research and data from</h2>
             <ul className="logos">
               {LOGOS.map(([f, name, h]) => <li key={f}><img src={`/logos/${f}.webp`} alt={name} style={{ '--h': `${h}px` } as React.CSSProperties} loading="lazy" /></li>)}
             </ul>
+            <p className="caption">These organizations are not partners and do not endorse Almunakh.</p>
           </div>
         </section>
 
@@ -224,6 +226,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="pricing">
+          <div className="wrap faq">
+            <div>
+              <p className="label r">Pricing</p>
+              <h2 className="r">Custom pricing for your business</h2>
+            </div>
+            <div className="r quote">
+              <p className="lead">Every business has different locations and different weather to worry about, so we price each one separately. Tell us about yours and we will put together a quote.</p>
+              <a className="btn btn-ghost" href={`mailto:${MAIL}?subject=${encodeURIComponent('Pricing for Almunakh')}`}>Contact us for pricing</a>
+            </div>
+          </div>
+        </section>
+
         <section id="faq">
           <div className="wrap faq">
             <div>
@@ -265,6 +280,7 @@ export default function Home() {
               <a href="#story">How it works</a>
               <a href="#platform">Platform</a>
               <a href="#stories">Success stories</a>
+              <a href="#pricing">Pricing</a>
               <a href="#faq">FAQ</a>
               <a href={DEMO} data-cta="footer-link">Book a demo</a>
             </div>
